@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using StockMaster.Infrastructure.Persistence;
 using StockMaster.Domain.Interfaces;
 using StockMaster.Infrastructure.Repositories;
+using FluentValidation;
+using FluentValidation.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +21,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
 builder.Services.AddAutoMapper(typeof(StockMaster.Application.Mappings.MappingProfile));
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddValidatorsFromAssemblyContaining<ProductCreateDto>();
 
 var app = builder.Build();
 
