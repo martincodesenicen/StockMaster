@@ -1,23 +1,37 @@
+using Microsoft.EntityFrameworkCore;
+using StockMaster.Infrastructure.Persistence;
+using StockMaster.Domain.Interfaces;
+using StockMaster.Infrastructure.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+
+// Swagger (La interfaz visual)
+builder.Services.AddSwaggerGen(); 
+
+// builder.Services.AddOpenApi(); 
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configurar el pipeline (Orden de ejecución)
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    // Usamos Swagger en desarrollo
+    app.UseSwagger();
+    app.UseSwaggerUI(); 
+    
+    // app.MapOpenApi();
 }
 
 app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();
