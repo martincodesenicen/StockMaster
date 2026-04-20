@@ -2,6 +2,9 @@
 
 StockMaster Pro es una Web API robusta desarrollada con **.NET 8**, diseñada bajo los principios de **Clean Architecture** y **CQRS**. Este proyecto implementa estándares de la industria para asegurar un código mantenible, desacoplado y altamente testeable.
 
+<img width="922" height="246" alt="Captura de pantalla_20-4-2026_5549_localhost" src="https://github.com/user-attachments/assets/cf0ab2ed-c28a-432c-be59-3556ffd73f5b" />
+
+
 ## 🚀 Tecnologías y Patrones
 
 Este proyecto demuestra el dominio de las siguientes herramientas:
@@ -21,6 +24,9 @@ Este proyecto demuestra el dominio de las siguientes herramientas:
 - **Application:** Lógica de negocio, DTOs, Handlers de MediatR y Mappings.
 - **Infrastructure:** Persistencia de datos, DbContext y acceso a base de datos.
 - **Api:** Capa de presentación, controladores (Skinny Controllers) y Middleware.
+
+<img width="1084" height="648" alt="Captura" src="https://github.com/user-attachments/assets/303e3a5b-a2fa-4e54-a881-1dce9d242008" />
+
 
 ## 🔧 Configuración e Instalación
 
