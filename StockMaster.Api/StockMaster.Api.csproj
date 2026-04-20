@@ -19,6 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\StockMaster.Application\StockMaster.Application.csproj" />
     <ProjectReference Include="..\StockMaster.Infrastructure\StockMaster.Infrastructure.csproj" />
+    <ProjectReference Include="..\StockMaster.Domain\StockMaster.Domain.csproj" />
   </ItemGroup>
 
 </Project>
