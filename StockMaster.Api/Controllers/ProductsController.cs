@@ -44,29 +44,14 @@ public class ProductsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
-        var product = await _productRepository.GetByIdAsync(id);
-        
-        if (product == null)
-        {
-            return NotFound(new { message = $"Producto con ID {id} no encontrado." });
-        }
-
-        await _productRepository.DeleteAsync(id);
-        return NoContent(); // 204: Operación exitosa, pero no hay contenido que devolver
+        var result = await _mediator.Send(new DeleteProductCommand(id));
+        return result ? NoContent() : NotFound();
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(int id, ProductUpdateDto updateDto)
+    public async Task<IActionResult> Update(int id, ProductUpdateDto dto)
     {
-        var productEntity = await _productRepository.GetByIdAsync(id);
-
-        if (productEntity == null)
-            return NotFound();
-
-        // Mapeamos los cambios del DTO a la entidad que ya existe
-        _mapper.Map(updateDto, productEntity);
-
-        await _productRepository.UpdateAsync(productEntity);
-        return NoContent();
+        var result = await _mediator.Send(new UpdateProductCommand(id, dto));
+        return result ? NoContent() : NotFound();
     }
 }
