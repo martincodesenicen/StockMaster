@@ -29,6 +29,14 @@ builder.Services.AddValidatorsFromAssemblyContaining<ProductCreateDto>();
 
 var app = builder.Build();
 
+app.UseMiddleware<StockMaster.Api.Middleware.ExceptionMiddleware>();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
 // Configurar el pipeline (Orden de ejecución)
 if (app.Environment.IsDevelopment())
 {
