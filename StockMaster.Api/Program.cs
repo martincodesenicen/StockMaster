@@ -1,9 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using StockMaster.Infrastructure.Persistence;
 using StockMaster.Domain.Interfaces;
+using StockMaster.Application.Validators;
 using StockMaster.Infrastructure.Repositories;
 using FluentValidation;
 using FluentValidation.AspNetCore;
+using StockMaster.Application.DTOs;
 
 var builder = WebApplication.CreateBuilder(args);
 
