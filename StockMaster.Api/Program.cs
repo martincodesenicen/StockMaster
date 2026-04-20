@@ -16,6 +16,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(); 
 
 // builder.Services.AddOpenApi(); 
+builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(StockMaster.Application.DTOs.ProductReadDto).Assembly));
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

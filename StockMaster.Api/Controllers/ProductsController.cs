@@ -1,8 +1,11 @@
+using MediatR;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using StockMaster.Application.DTOs;
 using StockMaster.Domain.Entities;
 using StockMaster.Domain.Interfaces;
+using StockMaster.Application.Features.Products.Handlers;
+using StockMaster.Application.Features.Products.Commands;
 
 namespace StockMaster.Api.Controllers;
 
@@ -12,11 +15,13 @@ public class ProductsController : ControllerBase
 {
     private readonly IProductRepository _productRepository;
     private readonly IMapper _mapper;
+    private readonly IMediator _mediator;
 
-    public ProductsController(IProductRepository productRepository, IMapper mapper)
+    public ProductsController(IProductRepository productRepository, IMapper mapper, IMediator mediator)
     {
         _productRepository = productRepository;
         _mapper = mapper;
+        _mediator = mediator;
     }
 
     [HttpGet]
@@ -28,13 +33,12 @@ public class ProductsController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<ProductReadDto>> Create(ProductCreateDto productDto)
+    public async Task<ActionResult<ProductReadDto>> Create(ProductCreateDto dto)
     {
-        var product = _mapper.Map<Product>(productDto);
-        await _productRepository.AddAsync(product);
-        
-        var readDto = _mapper.Map<ProductReadDto>(product);
-        return CreatedAtAction(nameof(GetAll), new { id = readDto.Id }, readDto);
+        // El controlador ya no sabe NADA de repositorios ni de lógica
+        // Solo envía el comando al mediador
+        var result = await _mediator.Send(new CreateProductCommand(dto));
+        return CreatedAtAction(nameof(GetAll), new { id = result.Id }, result);
     }
 
     [HttpDelete("{id}")]
