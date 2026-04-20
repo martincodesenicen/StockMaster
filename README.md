@@ -48,3 +48,5 @@ Este proyecto demuestra el dominio de las siguientes herramientas:
 
 -   **Validación Automática:** Los datos son filtrados por validadores antes de ser procesados.
 -   **Manejo Global de Errores:** Cualquier falla en el servidor retorna un JSON estructurado con el código de estado correspondiente.
+
+<img width="534" height="337" alt="Captura de pantalla_20-4-2026_52126_localhost" src="https://github.com/user-attachments/assets/1c6eb780-924a-4d03-b17a-dd9dba3a9d15" />
