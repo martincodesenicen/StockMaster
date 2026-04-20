@@ -13,5 +13,7 @@ public class MappingProfile : Profile
 
         // De DTO a Entidad (Escritura)
         CreateMap<ProductCreateDto, Product>();
+        
+        CreateMap<ProductUpdateDto, Product>();
     }
 }
