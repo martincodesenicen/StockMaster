@@ -6,6 +6,7 @@ using StockMaster.Domain.Entities;
 using StockMaster.Domain.Interfaces;
 using StockMaster.Application.Features.Products.Handlers;
 using StockMaster.Application.Features.Products.Commands;
+using StockMaster.Application.Features.Products.Queries;
 
 namespace StockMaster.Api.Controllers;
 
@@ -27,9 +28,8 @@ public class ProductsController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<ProductReadDto>>> GetAll()
     {
-        var products = await _productRepository.GetAllAsync();
-        // Mapeamos la lista de Entidades a una lista de DTOs
-        return Ok(_mapper.Map<IEnumerable<ProductReadDto>>(products));
+        var result = await _mediator.Send(new GetAllProductsQuery());
+        return Ok(result);
     }
 
     [HttpPost]
