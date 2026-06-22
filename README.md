@@ -16,7 +16,7 @@ StockMaster Pro es una Web API desarrollada con **.NET 8**, bajo los principios 
 * **Resiliencia:** Middleware de Manejo Global de Excepciones para respuestas estandarizadas.
 * **Documentación:** Swagger / OpenAPI.
 
-## 🏗️ Estructura de la Solución
+## Estructura de la Solución
 
 - **Domain:** Entidades de negocio e interfaces de repositorio (Core).
 - **Application:** Lógica de negocio, DTOs, Handlers de MediatR y Mappings.
@@ -26,7 +26,7 @@ StockMaster Pro es una Web API desarrollada con **.NET 8**, bajo los principios 
 <img width="1084" height="648" alt="Captura" src="https://github.com/user-attachments/assets/303e3a5b-a2fa-4e54-a881-1dce9d242008" />
 
 
-## 🔧 Configuración e Instalación
+## Configuración e Instalación
 
 1.  **Clonar el repositorio:**
     ```bash
@@ -42,7 +42,7 @@ StockMaster Pro es una Web API desarrollada con **.NET 8**, bajo los principios 
     dotnet run --project StockMaster.Api
     ```
 
-## 🛡️ Características Clave
+## Características
 
 -   **Validación Automática:** Los datos son filtrados por validadores antes de ser procesados.
 -   **Manejo Global de Errores:** Cualquier falla en el servidor retorna un JSON estructurado con el código de estado correspondiente.
