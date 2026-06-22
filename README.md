@@ -1,13 +1,11 @@
 # StockMaster Pro - API de Gestión de Inventario
 
-StockMaster Pro es una Web API robusta desarrollada con **.NET 8**, diseñada bajo los principios de **Clean Architecture** y **CQRS**. Este proyecto implementa estándares de la industria para asegurar un código mantenible, desacoplado y altamente testeable.
+StockMaster Pro es una Web API desarrollada con **.NET 8**, bajo los principios de **Clean Architecture** y **CQRS**.
 
 <img width="922" height="246" alt="Captura de pantalla_20-4-2026_5549_localhost" src="https://github.com/user-attachments/assets/cf0ab2ed-c28a-432c-be59-3556ffd73f5b" />
 
 
-## 🚀 Tecnologías y Patrones
-
-Este proyecto demuestra el dominio de las siguientes herramientas:
+## Tecnologías y Patrones
 
 * **Arquitectura:** Clean Architecture (Capas: Domain, Application, Infrastructure, API).
 * **Patrón Mediator:** Implementado con **MediatR** para desacoplar controladores de la lógica de negocio.
@@ -32,9 +30,9 @@ Este proyecto demuestra el dominio de las siguientes herramientas:
 
 1.  **Clonar el repositorio:**
     ```bash
-    git clone [https://github.com/TU_USUARIO/StockMaster.git](https://github.com/TU_USUARIO/StockMaster.git)
+    git clone https://github.com/martincodesenicen/StockMaster.git
     ```
-2.  **Configurar la Base de Datos:** Actualiza la cadena de conexión `DefaultConnection` en `appsettings.json` dentro del proyecto **StockMaster.Api**.
+2.  **Configurar la Base de Datos:** Actualizar la cadena de conexión `DefaultConnection` en `appsettings.json` dentro del proyecto **StockMaster.Api**.
 3.  **Aplicar Migraciones:**
     ```bash
     dotnet ef database update --project StockMaster.Infrastructure --startup-project StockMaster.Api
